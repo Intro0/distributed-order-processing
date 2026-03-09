@@ -1,0 +1,5 @@
+# Zed IDE
+.zed/
+
+# macOS
+.DS_Store
