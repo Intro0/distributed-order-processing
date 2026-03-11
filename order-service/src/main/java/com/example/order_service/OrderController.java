@@ -8,13 +8,17 @@ import com.example.order_base_domains.OrderEvent;
 public class OrderController {
 
     private OrderProducer orderProducer;
+    private OrderRepository orderRepository;
 
-    public OrderController(OrderProducer orderProducer) {
+    public OrderController(OrderProducer orderProducer, OrderRepository orderRepository) {
         this.orderProducer = orderProducer;
+        this.orderRepository = orderRepository;
     }
 
     @PostMapping("/orders")
     public String placeOrder(@RequestBody OrderEvent event) {
+        Order order = new Order(event.getName(),event.getStatus());
+        orderRepository.save(order);
         orderProducer.sendMessage(event);
         return "Order placed successfully.";
     }
