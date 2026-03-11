@@ -38,6 +38,7 @@ POST /api/v1/orders
 - **Spring Data JPA** — database access
 - **Docker + Docker Compose** — containerized local development
 - **k6** — load testing
+- **JUnit 5 + Mockito** — unit testing
 
 ## Running Locally
 
@@ -68,6 +69,20 @@ curl -X POST http://localhost:8080/api/v1/orders \
 ```bash
 docker exec postgres psql -U postgres -d ordersdb -c "SELECT * FROM orders;"
 ```
+
+## Running Tests
+
+Unit tests run without any infrastructure (no Docker, no database, no Kafka needed):
+
+```bash
+cd order-service
+./mvnw test
+```
+
+Tests cover `OrderController`:
+- `placeOrder` returns success message
+- `placeOrder` saves order to database
+- `placeOrder` sends message to Kafka
 
 ## Load Test Results
 
